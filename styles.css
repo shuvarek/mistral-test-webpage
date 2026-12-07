@@ -1,11 +1,35 @@
 :root {
-  --bg: #0f1117;
-  --surface: #1a1d27;
-  --border: #2a2e3d;
-  --text: #e6e8ee;
-  --muted: #9aa0b0;
-  --accent: #f5a623;
-  --accent-hover: #ffb84d;
+  color-scheme: light;
+  --bg: #f7f8fb;
+  --surface: #ffffff;
+  --border: #e2e6ee;
+  --text: #1a1d27;
+  --muted: #5b6272;
+  --accent: #b45309;
+  --accent-hover: #92400e;
+  --btn-bg: #f5a623;
+  --btn-bg-hover: #ffb84d;
+  --btn-text: #14161d;
+  --hero-top: #eef1f6;
+  --danger: #d64545;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --border: #2a2e3d;
+    --text: #e6e8ee;
+    --muted: #9aa0b0;
+    --accent: #f5a623;
+    --accent-hover: #ffb84d;
+    --btn-bg: #f5a623;
+    --btn-bg-hover: #ffb84d;
+    --btn-text: #14161d;
+    --hero-top: #161927;
+    --danger: #ff6b6b;
+  }
 }
 
 * {
@@ -27,7 +51,7 @@ body {
 .hero {
   text-align: center;
   padding: 4rem 1rem 3rem;
-  background: linear-gradient(180deg, #161927 0%, var(--bg) 100%);
+  background: linear-gradient(180deg, var(--hero-top) 0%, var(--bg) 100%);
   border-bottom: 1px solid var(--border);
 }
 
@@ -42,8 +66,8 @@ body {
 }
 
 .btn {
-  background: var(--accent);
-  color: #14161d;
+  background: var(--btn-bg);
+  color: var(--btn-text);
   border: none;
   border-radius: 8px;
   padding: 0.6rem 1.2rem;
@@ -54,7 +78,7 @@ body {
 }
 
 .btn:hover {
-  background: var(--accent-hover);
+  background: var(--btn-bg-hover);
 }
 
 .btn:active {
@@ -114,7 +138,7 @@ main {
 }
 
 .todo input:focus {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--btn-bg);
   outline-offset: -1px;
 }
 
@@ -153,7 +177,7 @@ main {
 }
 
 #todo-list .remove:hover {
-  color: #ff6b6b;
+  color: var(--danger);
 }
 
 footer {
