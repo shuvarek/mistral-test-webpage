@@ -10,7 +10,11 @@
   <header class="hero">
     <h1>Mistral Test Webpage</h1>
     <p class="subtitle">Prosta strona statyczna do testowania agenta kodującego</p>
-    <button id="counter-btn" class="btn" type="button">Kliknięcia: <span id="counter">0</span></button>
+    <div class="counter">
+      <button id="decrement" class="btn" type="button" aria-label="Odejmij">−</button>
+      <span id="counter" class="counter-value">0</span>
+      <button id="increment" class="btn" type="button" aria-label="Dodaj">+</button>
+    </div>
   </header>
 
   <main>

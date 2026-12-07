@@ -14,6 +14,6 @@ i wejdź na http://localhost:8000.
 
 ## Funkcje
 
-- Interaktywny licznik kliknięć (stan w `localStorage`)
+- Interaktywny licznik z przyciskami dodawania i odejmowania (stan w `localStorage`)
 - Lista zadań: dodawanie, odhaczanie, usuwanie (stan w `localStorage`)
 - Ciemny motyw, responsywny layout bez zewnętrznych zależności

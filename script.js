@@ -1,12 +1,22 @@
-const counterBtn = document.getElementById("counter-btn");
 const counterEl = document.getElementById("counter");
+const decrementBtn = document.getElementById("decrement");
+const incrementBtn = document.getElementById("increment");
 let clicks = Number(localStorage.getItem("clicks") || 0);
 counterEl.textContent = clicks;
 
-counterBtn.addEventListener("click", () => {
-  clicks += 1;
+function updateCounter() {
   counterEl.textContent = clicks;
   localStorage.setItem("clicks", String(clicks));
+}
+
+decrementBtn.addEventListener("click", () => {
+  clicks -= 1;
+  updateCounter();
+});
+
+incrementBtn.addEventListener("click", () => {
+  clicks += 1;
+  updateCounter();
 });
 
 const form = document.getElementById("todo-form");
