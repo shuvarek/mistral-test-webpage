@@ -38,6 +38,50 @@ function initCounter(counter) {
 
 createCounter().then(initCounter);
 
+async function createCurves() {
+  try {
+    const response = await fetch("curves.wasm?v=1");
+    const bytes = await response.arrayBuffer();
+    const { instance } = await WebAssembly.instantiate(bytes, {});
+    return instance.exports;
+  } catch (error) {
+    console.warn("Rust curve generator unavailable:", error);
+    return null;
+  }
+}
+
+function initCurves(wasm) {
+  const section = document.querySelector(".curves");
+  const pathEl = document.getElementById("curve-path");
+  const inputA = document.getElementById("curve-a");
+  const inputB = document.getElementById("curve-b");
+  const inputPhase = document.getElementById("curve-phase");
+  const inputPoints = document.getElementById("curve-points");
+  const decoder = new TextDecoder();
+
+  function redraw() {
+    const len = wasm.curve_generate(
+      Number(inputA.value) || 3,
+      Number(inputB.value) || 2,
+      Number(inputPhase.value) || 0,
+      Number(inputPoints.value) || 512,
+      200
+    );
+    const data = new Uint8Array(wasm.memory.buffer, wasm.curve_data(), len);
+    pathEl.setAttribute("d", decoder.decode(data));
+  }
+
+  if (!section) return;
+  [inputA, inputB, inputPhase, inputPoints].forEach((el) =>
+    el.addEventListener("input", redraw)
+  );
+  redraw();
+}
+
+createCurves().then((wasm) => {
+  if (wasm) initCurves(wasm);
+});
+
 const form = document.getElementById("todo-form");
 const input = document.getElementById("todo-input");
 const list = document.getElementById("todo-list");

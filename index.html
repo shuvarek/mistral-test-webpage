@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mistral Test Webpage</title>
-  <link rel="stylesheet" href="styles.css?v=1">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
   <header class="hero">
@@ -33,6 +33,19 @@
       </article>
     </section>
 
+    <section class="curves">
+      <h2>Krzywe parametryczne <span class="wasm-badge">Rust / WASM</span></h2>
+      <div class="curve-controls">
+        <label>a <input id="curve-a" type="number" min="1" max="9" value="3"></label>
+        <label>b <input id="curve-b" type="number" min="1" max="9" value="2"></label>
+        <label>faza <input id="curve-phase" type="range" min="0" max="360" value="45"></label>
+        <label>punkty <input id="curve-points" type="number" min="64" max="2048" step="64" value="512"></label>
+      </div>
+      <svg id="curve-svg" viewBox="0 0 200 200" role="img" aria-label="Krzywa parametryczna generowana w Rust">
+        <path id="curve-path" fill="none" stroke-width="1.5"/>
+      </svg>
+    </section>
+
     <section class="todo">
       <h2>Lista zadań</h2>
       <form id="todo-form">
@@ -47,6 +60,6 @@
     <p>Repozytorium testowe &middot; <a href="https://github.com/shuvarek/mistral-test-webpage">shuvarek/mistral-test-webpage</a></p>
   </footer>
 
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
