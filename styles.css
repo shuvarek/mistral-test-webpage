@@ -77,6 +77,27 @@ body {
   transition: background 0.2s ease, transform 0.1s ease;
 }
 
+.counter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.counter .btn {
+  width: 2.75rem;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.counter-value {
+  min-width: 3.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
 .btn:hover {
   background: var(--btn-bg-hover);
 }
