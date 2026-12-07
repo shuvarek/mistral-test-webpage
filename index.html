@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mistral Test Webpage</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <h1>Mistral Test Webpage</h1>
+    <p class="subtitle">Prosta strona statyczna do testowania agenta kodującego</p>
+    <button id="counter-btn" class="btn" type="button">Kliknięcia: <span id="counter">0</span></button>
+  </header>
+
+  <main>
+    <section class="features">
+      <article class="card">
+        <h2>HTML</h2>
+        <p>Semantyczna struktura strony, gotowa do dalszej rozbudowy i testów.</p>
+      </article>
+      <article class="card">
+        <h2>CSS</h2>
+        <p>Nowoczesny styl z ciemnym motywem, flexboxem i responsywnością.</p>
+      </article>
+      <article class="card">
+        <h2>JS</h2>
+        <p>Interaktywny licznik kliknięć z zapisem stanu w localStorage.</p>
+      </article>
+    </section>
+
+    <section class="todo">
+      <h2>Lista zadań</h2>
+      <form id="todo-form">
+        <input id="todo-input" type="text" placeholder="Nowe zadanie..." autocomplete="off" required>
+        <button class="btn" type="submit">Dodaj</button>
+      </form>
+      <ul id="todo-list"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Repozytorium testowe &middot; <a href="https://github.com/shuvarek/mistral-test-webpage">shuvarek/mistral-test-webpage</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
