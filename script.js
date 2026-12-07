@@ -1,23 +1,42 @@
+async function createCounter() {
+  try {
+    const response = await fetch("counter.wasm?v=1");
+    const bytes = await response.arrayBuffer();
+    const { instance } = await WebAssembly.instantiate(bytes, {});
+    return {
+      add: (delta) => instance.exports.counter_add(delta),
+      get: () => instance.exports.counter_get(),
+    };
+  } catch (error) {
+    console.warn("WASM counter unavailable, using JS fallback:", error);
+    let value = 0;
+    return {
+      add: (delta) => (value += delta),
+      get: () => value,
+    };
+  }
+}
+
 const counterEl = document.getElementById("counter");
 const decrementBtn = document.getElementById("decrement");
 const incrementBtn = document.getElementById("increment");
-let clicks = Number(localStorage.getItem("clicks") || 0);
-counterEl.textContent = clicks;
 
-function updateCounter() {
-  counterEl.textContent = clicks;
-  localStorage.setItem("clicks", String(clicks));
+function initCounter(counter) {
+  const saved = Number(localStorage.getItem("clicks") || 0);
+  counter.add(saved);
+  counterEl.textContent = counter.get();
+
+  function update(delta) {
+    const value = counter.add(delta);
+    counterEl.textContent = value;
+    localStorage.setItem("clicks", String(value));
+  }
+
+  decrementBtn.addEventListener("click", () => update(-1));
+  incrementBtn.addEventListener("click", () => update(1));
 }
 
-decrementBtn.addEventListener("click", () => {
-  clicks -= 1;
-  updateCounter();
-});
-
-incrementBtn.addEventListener("click", () => {
-  clicks += 1;
-  updateCounter();
-});
+createCounter().then(initCounter);
 
 const form = document.getElementById("todo-form");
 const input = document.getElementById("todo-input");
